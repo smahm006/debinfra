@@ -7,7 +7,7 @@ export XDG_BIN_HOME="$HOME/.local/bin"
 
 # -- XDG config overrides ----------------------------------------------------
 export GNUPGHOME="$XDG_CONFIG_HOME/gnupg"
-export WGETRC="$XDG_CONFIG_HOME/wgetrc"
+export WGETRC="$XDG_CONFIG_HOME/wgetrc/config"
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
 export VIMINIT="set nocp | source $XDG_CONFIG_HOME/vim/vimrc"

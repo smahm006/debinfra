@@ -5,6 +5,15 @@ calc()  { printf "%s\n" "$@" | bc -l; }
 
 o() { command xdg-open "$@" & disown; }
 
+latest() {
+    local dir="${1:-.}"
+    find "$dir" -mindepth 1 -maxdepth 1 -printf '%T@ %p\0' \
+        | sort -z -nr \
+        | head -z -n1 \
+        | cut -z -d' ' -f2-
+}
+
+
 rtfm() {
   $@ --help 2>/dev/null || man $@ 2>/dev/null \
     || xdg-open "http://www.google.com/search?q=$@"

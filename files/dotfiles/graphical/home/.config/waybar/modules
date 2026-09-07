@@ -6,17 +6,8 @@
     "on-click": "activate",
     "disable-scroll": false,
     "format-icons": {
-      "1": "󰲠",
-      "2": "󰲢",
-      "3": "󰲤",
-      "4": "󰲦",
-      "5": "󰲨",
-      "6": "󰲪",
-      "7": "󰲬",
-      "8": "󰲮",
-      "9": "󰲰",
-      "urgent": "󰀦",
-      "default": "󰝥"
+      "urgent": "●",
+      "default": "●"
     }
   },
 
@@ -48,7 +39,25 @@
   "clock": {
     "interval": 1,
     "format": "{:%H:%M}",
-    "format-alt": " {:%H:%M   %Y, %d %B, %A}"
+    "format-alt": " {:%H:%M   %Y, %d %B, %A}",
+    "tooltip-format": "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "first-day-of-week": 1,
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#FFFFFF'><b>{}</b></span>",
+        "days": "<span color='#A6A6A6'>{}</span>",
+        "weeks": "<span color='#666666'>{}</span>",
+        "weekdays": "<span color='#FFFFFF'><b>{}</b></span>",
+        "today": "<span color='#FFFFFF'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
 
   "cpu": {
@@ -81,7 +90,7 @@
   "pulseaudio": {
     "format": "{icon}",
     "format-muted": "󰖁",
-    "format-icons": { "default": ["","","󰕾",""] },
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
     "scroll-step": 5.0,
     "on-click": "pavucontrol -t 3",
     "on-click-middle": "pactl set-sink-mute @DEFAULT_SINK@ toggle",

@@ -13,10 +13,10 @@
   defaultRemote = origin
 
 [commit]
-  gpgSign = true
+  gpgSign = false
 
 [tag]
-  gpgSign = true
+  gpgSign = false
 
 [pager]
   diff   = less

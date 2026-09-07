@@ -1,12 +1,12 @@
-/* Glassy dark theme: translucent near-black, soft border, lavender accent. */
+/* Glassy monochrome theme: translucent near-black, soft white accents. */
 
 * {
-    bg:      rgba(10, 10, 16, 75%);
+    bg:      rgba(0, 0, 0, 75%);
     bg-line: rgba(255, 255, 255, 18%);
     bg-sel:  rgba(255, 255, 255, 10%);
     fg:      #F5F5F5;
-    muted:   #8B87A6;
-    accent:  #cba6f7;
+    muted:   #A6A6A6;
+    accent:  #FFFFFF;
 
     background-color: transparent;
     text-color: @fg;
@@ -88,7 +88,7 @@ element normal.active, element alternate.active {
 }
 
 element normal.urgent, element alternate.urgent {
-    text-color: #f53c3c;
+    text-color: @fg;
 }
 
 element selected.normal, element selected.active {
@@ -98,7 +98,7 @@ element selected.normal, element selected.active {
 
 element selected.urgent {
     background-color: @bg-sel;
-    text-color: #f53c3c;
+    text-color: @fg;
 }
 
 error-message {

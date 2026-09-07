@@ -17,34 +17,39 @@ window#waybar.empty #window { padding: 0; border: 0; background-color: transpare
 tooltip {
   background: #000000;
   border-radius: 10px;
-  border: 2px solid #11111b;
-  color: #cba6f7;
+  border: 2px solid #333333;
+  color: whitesmoke;
+}
+
+/* Calendar tooltip layout adapted from the monochrome snj.waybar setup. */
+tooltip label {
+  padding: 16px 20px;
+  font-size: 14px;
 }
 
 #workspaces button {
-  color: #6E6A86;
+  color: #8C8C8C;
   box-shadow: none;
   text-shadow: none;
-  padding: 0;
-  border-radius: 0;
+  font-size: 22px;
+  min-width: 0;
+  padding: 0 1px;
+  border-radius: 50%;
   transition: all 0.5s cubic-bezier(.55,-0.68,.48,1.682);
 }
 #workspaces button.focused,
 #workspaces button.active {
   color: whitesmoke;
-  border-radius: 15px;
-  padding-left: 8px;
-  padding-right: 8px;
+  padding: 0 1px;
   transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 #workspaces button.urgent {
-  color: #f53c3c;
+  color: #FFFFFF;
+  background-color: #000000;
 }
 #workspaces button:hover {
   color: whitesmoke;
-  border-radius: 15px;
-  padding-left: 2px;
-  padding-right: 2px;
+  padding: 0 1px;
   transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
 }
 
@@ -57,9 +62,18 @@ tooltip {
   padding-left: 6px;
 }
 
-#temperature.critical { background-color: #ff0000; }
+#temperature.critical {
+  color: #000000;
+  background-color: #FFFFFF;
+}
 #battery.critical:not(.charging) {
-  color: #f53c3c;
+  color: #FFFFFF;
+  background-color: #000000;
   animation: blink 0.5s linear infinite alternate;
 }
-@keyframes blink { to { color: #000000; } }
+@keyframes blink {
+  to {
+    color: #000000;
+    background-color: #FFFFFF;
+  }
+}

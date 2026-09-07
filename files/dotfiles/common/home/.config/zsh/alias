@@ -21,10 +21,12 @@ alias l="ls"
 alias la="ls -A"
 alias ll="ls -l --human-readable --group-directories-first --classify --time-style=long-iso"
 alias lla="ls -la --human-readable --group-directories-first --classify --time-style=long-iso"
-alias latest='ls -t | head -n1'
 alias grep="grep --color=auto"
 alias fgrep="fgrep --color=auto"
 alias egrep="egrep --color=auto"
+
+# Wayland
+alias imv="imv-wayland"
 
 # Permissions
 alias xec="chmod +x"

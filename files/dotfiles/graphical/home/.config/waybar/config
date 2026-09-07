@@ -16,10 +16,10 @@
 
   "modules-right": [
     "pulseaudio#microphone",
-    "pulseaudio",
     "bluetooth",
     "network",
     "tray",
+    "pulseaudio",
     "clock",
     "custom/swaync"
   ]
