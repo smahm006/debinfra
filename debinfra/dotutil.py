@@ -1,10 +1,9 @@
 """Shared helpers for walking the layered dotfiles tree."""
 
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator
 
 from debinfra import FILES
-
 
 GRAPHICAL_TYPES = {"laptop", "vm"}
 

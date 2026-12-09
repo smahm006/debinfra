@@ -26,8 +26,8 @@ export PYTHONPYCACHEPREFIX="$XDG_CACHE_HOME/python"
 
 # -- Workspace ----------------------------------------------------------------
 export LAB_HOME="$HOME/lab"
-export RESOURCES_HOME="$LAB/resources"
-export PROJECTS_HOME="$LAB/projects"
+export RESOURCES_HOME="$LAB_HOME/resources"
+export PROJECTS_HOME="$LAB_HOME/projects"
 export APPLICATIONS_HOME="$HOME/apps"
 
 # -- Toolchains ---------------------------------------------------------------
@@ -36,11 +36,10 @@ export GOPATH="$LAB_HOME/toolchains/go/path"
 export CARGO_HOME="$LAB_HOME/toolchains/rust/.cargo"
 export RUSTUP_HOME="$LAB_HOME/toolchains/rust/.rustup"
 export ZIG_HOME="$LAB_HOME/toolchains/zig"
+export JAVA_HOME="$LAB_HOME/toolchains/java/jdk"
+export MAVEN_HOME="$LAB_HOME/toolchains/java/maven"
 
-# -- Shell --------------------------------------------------------------------
-export HISTCONTROL="ignorespace"
-export HISTFILESIZE="10000"
-export HISTSIZE="${HISTFILESIZE}"
+# -- Editor -------------------------------------------------------------------
 # emacsclient talks to the emacs daemon (systemd user unit); empty
 # ALTERNATE_EDITOR makes it spawn the daemon if it is not up yet
 if command -v emacsclient > /dev/null; then
@@ -74,4 +73,6 @@ $PYTHONUSERBASE/bin:\
 $GOROOT/bin:\
 $GOPATH/bin:\
 $CARGO_HOME/bin:\
+$JAVA_HOME/bin:\
+$MAVEN_HOME/bin:\
 $ZIG_HOME"

@@ -6,8 +6,8 @@ Selector grammar (unchanged from debstrap):
   []          -> every task with default=True
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable
 
 
 @dataclass
@@ -25,9 +25,7 @@ class Task:
             return False
         if self.groups and not (self.groups & set(host.groups)):
             return False
-        if self.machine_types and host.data.get("machine_type") not in self.machine_types:
-            return False
-        return True
+        return not (self.machine_types and host.data.get("machine_type") not in self.machine_types)
 
 
 TASKS: dict[str, Task] = {}  # insertion-ordered == execution order
@@ -64,11 +62,12 @@ def resolve(selectors: list[str], skip: list[str]) -> list[Task]:
 
 def load_all():
     """Import every deploy module; import order is the old playbook role order."""
-    import deploys.xdg  # noqa: F401
-    import deploys.dotfiles  # noqa: F401
-    import deploys.packages  # noqa: F401
-    import deploys.authentication  # noqa: F401
-    import deploys.development  # noqa: F401
-    import deploys.virtual  # noqa: F401
-    import deploys.rice  # noqa: F401
+    # order matters (it is the deploy order), so keep the import sorter out
+    import deploys.xdg  # noqa: I001
+    import deploys.dotfiles
+    import deploys.packages
+    import deploys.authentication
+    import deploys.development
+    import deploys.virtual
+    import deploys.rice
     import deploys.cluster  # noqa: F401

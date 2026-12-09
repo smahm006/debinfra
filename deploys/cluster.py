@@ -3,7 +3,6 @@
 import io
 
 import yaml as pyyaml
-
 from pyinfra import host
 from pyinfra.api.deploy import deploy
 from pyinfra.operations import files, server

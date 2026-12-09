@@ -1,4 +1,4 @@
-from group_data.all import (  # noqa: F401
+from group_data.all import (
     lab_home,
     org_home,
     user_home,

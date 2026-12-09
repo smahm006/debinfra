@@ -1,0 +1,4 @@
+# Login bash: environment only (interactive setup lives in bashrc).
+# Sourced from /etc/profile.d/bash.sh - there is no ~/.bash_profile.
+. "$HOME/.config/bash/environment"
+[ -f "$HOME/lab/toolchains/rust/.cargo/env" ] && . "$HOME/lab/toolchains/rust/.cargo/env"

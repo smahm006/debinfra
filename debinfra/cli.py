@@ -4,6 +4,7 @@ import getpass
 import os
 import socket
 import subprocess
+from typing import Annotated
 
 import typer
 
@@ -46,7 +47,7 @@ def _run_pyinfra(deploy_file: str, limit: str, dry: bool, env: dict) -> None:
     cmd = ["pyinfra", "-y", "--limit", limit, "inventory.py", deploy_file]
     if dry:
         cmd.insert(1, "--dry")
-    r = subprocess.run(cmd, cwd=REPO_ROOT, env={**os.environ, **env})
+    r = subprocess.run(cmd, cwd=REPO_ROOT, env={**os.environ, **env}, check=False)
     raise typer.Exit(r.returncode)
 
 
@@ -67,9 +68,9 @@ def _sudo_password(no_secrets: bool = False, hostname: str | None = None) -> str
 
 @app.command()
 def deploy(
-    selectors: list[str] = typer.Argument(None, help="Task selectors, e.g. 'pkg' or 'dev go'"),
+    selectors: Annotated[list[str] | None, typer.Argument(help="Task selectors, e.g. 'pkg' or 'dev go'")] = None,
     target: str = typer.Option(None, "--target", "-t", help="laptop|vm|server|rpi or hostname"),
-    skip: list[str] = typer.Option([], "--skip", "-s", help="Selectors to skip"),
+    skip: Annotated[list[str] | None, typer.Option("--skip", "-s", help="Selectors to skip")] = None,
     dry: bool = typer.Option(False, "--dry", help="Show operations without executing"),
     no_secrets: bool = typer.Option(False, "--no-secrets", help="Run without decrypting secrets"),
 ):
@@ -78,7 +79,7 @@ def deploy(
     hostname = socket.gethostname() if limit == "@local" else limit
     env = {
         "DEBINFRA_TASKS": ",".join(parse_selectors(selectors or [])),
-        "DEBINFRA_SKIP": ",".join(parse_selectors(list(skip))),
+        "DEBINFRA_SKIP": ",".join(parse_selectors(skip or [])),
         "DEBINFRA_NO_SECRETS": "1" if no_secrets else "",
         "DEBINFRA_SUDO_PASSWORD": _sudo_password(no_secrets, hostname),
     }
@@ -111,7 +112,7 @@ def list_tasks():
 @secrets_app.command()
 def edit(name: str = typer.Argument("all")):
     """Open secrets/<name>.sops.yaml in $EDITOR via sops."""
-    raise typer.Exit(subprocess.run(["sops", f"secrets/{name}.sops.yaml"], cwd=REPO_ROOT).returncode)
+    raise typer.Exit(subprocess.run(["sops", f"secrets/{name}.sops.yaml"], cwd=REPO_ROOT, check=False).returncode)
 
 
 @secrets_app.command()

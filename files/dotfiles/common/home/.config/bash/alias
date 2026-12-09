@@ -1,7 +1,6 @@
 # System
 alias sudo="sudo "
 alias apt="sudo apt"
-alias rm="echo 'Use /bin/rm if serious, or trash (tr).'; true"
 alias pls='sudo "$BASH" -c "$(history -p !!)"'
 alias ps="ps aux"
 alias free="free -m"
@@ -10,7 +9,6 @@ alias cp="cp -i"
 alias mv="mv -i"
 alias mkdir="mkdir -p"
 alias tr="trash"
-alias hh="atuin search -i"
 alias ssh="TERM=xterm-color ssh"
 alias octal="stat -c '%a'"
 
@@ -52,3 +50,7 @@ alias diff='diff --color'
 
 # Python
 alias venv="source .venv/bin/activate"
+
+# Epiphan
+alias sakts005="ssh -t -Y mfg awssh SAKTS005"
+alias sakts305="ssh -t -Y mfg awssh SAKTS305"

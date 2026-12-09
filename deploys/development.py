@@ -137,39 +137,19 @@ def dev_node():
 
 
 @task("dev_shell", machine_types={"laptop", "vm", "server"})
-@deploy("Dev: shell stack (zsh + plugins, starship, atuin, zoxide)")
+@deploy("Dev: shell stack (bash, starship; fzf Ctrl-R comes from pkg_utility)")
 def dev_shell():
-    home = host.data.user_home
     apt.packages(
         name="shell packages",
-        packages=[
-            "shfmt",
-            "shellcheck",
-            "starship",
-            "atuin",
-            "zoxide",
-            "zsh",
-            "zsh-autosuggestions",
-            "zsh-syntax-highlighting",
-        ],
+        packages=["shfmt", "shellcheck", "starship"],
         _sudo=True,
     )
 
     server.user(
-        name="zsh as login shell",
+        name="bash as login shell",
         user=host.data.home_user,
-        shell="/usr/bin/zsh",
+        shell="/bin/bash",
         _sudo=True,
-    )
-
-    # one-time: seed zsh history from the old bash history (plain format is compatible)
-    server.shell(
-        name="seed zsh history from bash history",
-        commands=[
-            f"mkdir -p {home}/.local/state/zsh && cp {home}/.local/state/bash/history {home}/.local/state/zsh/history"
-        ],
-        _if=lambda: host.get_fact(File, path=f"{home}/.local/state/zsh/history") is None
-        and host.get_fact(File, path=f"{home}/.local/state/bash/history") is not None,
     )
 
     if "clients" in host.groups:
@@ -250,7 +230,9 @@ def dev_emacs():
 def _emacs_daemon():
     # make install ships a user unit at /usr/local/lib/systemd/user/emacs.service;
     # clients open frames on it via emacsclient (EDITOR/mod+e are wired to it)
+    # the drop-in (dotfiles, graphical layer) starts it via a bash login shell so
+    # it inherits the full environment; reload so a changed drop-in is seen
     server.shell(
         name="enable emacs daemon (systemd user unit)",
-        commands=["systemctl --user enable --now emacs.service"],
+        commands=["systemctl --user daemon-reload", "systemctl --user enable --now emacs.service"],
     )

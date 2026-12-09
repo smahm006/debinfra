@@ -91,8 +91,10 @@ def virt_k3s():
     server.shell(
         name="user-accessible kubeconfig",
         commands=[
-            f"install -o {host.data.home_user} -g {host.data.home_user} -m 600 "
-            f"/etc/rancher/k3s/k3s.yaml {host.data.user_home}/.config/kube/config"
+            (
+                f"install -o {host.data.home_user} -g {host.data.home_user} -m 600 "
+                f"/etc/rancher/k3s/k3s.yaml {host.data.user_home}/.config/kube/config"
+            )
         ],
         _sudo=True,
     )

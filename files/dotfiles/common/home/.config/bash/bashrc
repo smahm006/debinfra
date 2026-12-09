@@ -1,0 +1,64 @@
+# Interactive bash. Sourced from /etc/bash.bashrc - there is no ~/.bashrc.
+[[ $- == *i* ]] || return
+
+BASH_CONFIG_DIR="$HOME/.config/bash"
+
+# -- History ------------------------------------------------------------------
+# Timestamps in the file let bash keep multi-line commands as one entry
+# (with cmdhist + lithist), which fzf's Ctrl-R then shows intact.
+HISTFILE="$HOME/.local/state/bash/history"
+HISTSIZE=100000
+HISTFILESIZE=100000
+HISTCONTROL="ignoreboth:erasedups"
+HISTTIMEFORMAT="%F %T "
+shopt -s histappend cmdhist lithist
+# Write each command as it runs, not on exit
+PROMPT_COMMAND="history -a"
+
+# -- Shell options ------------------------------------------------------------
+shopt -s checkwinsize
+
+# -- Completion ---------------------------------------------------------------
+if [ -z "${BASH_COMPLETION_VERSINFO-}" ] && [ -f /usr/share/bash-completion/bash_completion ]; then
+  . /usr/share/bash-completion/bash_completion
+fi
+
+# -- Custom environment, aliases, functions (base + drop-in overrides) --------
+for part in environment alias function; do
+  # shellcheck source=/dev/null
+  . "$BASH_CONFIG_DIR/$part"
+  if [ -d "$BASH_CONFIG_DIR/$part.d" ]; then
+    for i in "$BASH_CONFIG_DIR/$part.d/"*; do
+      # shellcheck source=/dev/null
+      [ -r "$i" ] && . "$i"
+    done
+    unset i
+  fi
+done
+unset part
+
+# -- Emacs Integration --------------------------------------------------------
+[ -n "${EAT_SHELL_INTEGRATION_DIR-}" ] && \
+  source "$EAT_SHELL_INTEGRATION_DIR/bash"
+
+# -- Prompt -------------------------------------------------------------------
+if command -v starship > /dev/null; then
+  eval "$(starship init bash)"
+fi
+
+# -- History search (Ctrl-R) --------------------------------------------------
+# --exact: every typed word must appear as written, in any order.
+# Tab accepts like Enter (Ctrl-R is single-select, so Tab is free).
+# Empty Ctrl-T / Alt-C commands keep readline's transpose-chars and
+# capitalize-word bindings.
+if command -v fzf > /dev/null; then
+  export FZF_CTRL_R_OPTS="--exact --bind=tab:accept"
+  FZF_CTRL_T_COMMAND="" FZF_ALT_C_COMMAND="" eval "$(fzf --bash)"
+fi
+
+# -- GPG agent as SSH agent ---------------------------------------------------
+GPG_TTY=$(tty)
+SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+export GPG_TTY SSH_AUTH_SOCK
+gpgconf --launch gpg-agent
+gpg-connect-agent updatestartuptty /bye > /dev/null

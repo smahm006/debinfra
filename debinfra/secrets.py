@@ -13,7 +13,7 @@ class SecretsUnavailable(RuntimeError):
     pass
 
 
-@functools.lru_cache(maxsize=None)
+@functools.cache
 def load(name: str) -> dict:
     """Decrypt secrets/<name>.sops.yaml via sops; cached per-process."""
     if os.environ.get("DEBINFRA_NO_SECRETS") == "1":
@@ -59,7 +59,7 @@ def check() -> list[str]:
         if "ENC[" not in text or "sops:" not in text:
             problems.append(f"{path.name}: NOT ENCRYPTED — do not commit this")
             continue
-        r = subprocess.run(["sops", "-d", str(path)], capture_output=True, text=True)
+        r = subprocess.run(["sops", "-d", str(path)], capture_output=True, text=True, check=False)
         if r.returncode != 0:
             problems.append(f"{path.name}: cannot decrypt ({r.stderr.strip().splitlines()[-1]})")
     return problems

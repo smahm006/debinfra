@@ -35,7 +35,7 @@ xdg_config_common = [
     f"{xdg_config_home}/python",
     f"{xdg_config_home}/npm",
     f"{xdg_config_home}/kube",
-    f"{xdg_config_home}/zsh",
+    f"{xdg_config_home}/bash",
 ]
 
 xdg_data_common = [
@@ -48,7 +48,6 @@ xdg_data_common = [
 xdg_state_common = [
     xdg_state_home,
     f"{xdg_state_home}/bash",
-    f"{xdg_state_home}/zsh",
     f"{xdg_state_home}/less",
     f"{xdg_state_home}/python",
     f"{xdg_state_home}/node",
@@ -61,7 +60,6 @@ xdg_state_common = [
 xdg_cache_common = [
     xdg_cache_home,
     f"{xdg_cache_home}/python",
-    f"{xdg_cache_home}/zsh",
 ]
 
 xdg_home_common = [
