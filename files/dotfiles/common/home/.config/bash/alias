@@ -8,7 +8,6 @@ alias more="less"
 alias cp="cp -i"
 alias mv="mv -i"
 alias mkdir="mkdir -p"
-alias tr="trash"
 alias ssh="TERM=xterm-color ssh"
 alias octal="stat -c '%a'"
 

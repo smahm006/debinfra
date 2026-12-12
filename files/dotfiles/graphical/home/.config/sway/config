@@ -5,7 +5,7 @@ set $scripts ~/.config/sway/scripts
 
 ### -- Output ------------------------------------------------------------------
 set $laptop eDP-1
-output $laptop bg ~/media/images/wallpaper/currentwallpaper.jpg fill
+output $laptop bg ~/media/images/wallpaper/currentwallpaper.jpg fit
 
 ### -- Workspace ---------------------------------------------------------------
 workspace_layout default
