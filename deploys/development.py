@@ -13,7 +13,7 @@ from debinfra.apt import install_testing
 from debinfra.registry import task
 
 ZIG_VERSION = "0.16.0"
-EMACS_BRANCH = "emacs-31"
+EMACS_VERSION = "31.1"
 
 GO_ARCH = {"x86_64": "amd64", "aarch64": "arm64"}
 
@@ -170,10 +170,10 @@ def dev_cpp():
 
 
 @task("dev_emacs", groups={"clients"})
-@deploy("Dev: emacs from the emacs-31 release branch")
+@deploy(f"Dev: emacs {EMACS_VERSION} from its release tag")
 def dev_emacs():
     installed = host.get_fact(Command, command="emacs --version 2>/dev/null | head -1 || true") or ""
-    if "GNU Emacs 31" in installed:
+    if installed.strip() == f"GNU Emacs {EMACS_VERSION}":
         _emacs_daemon()
         return
 
@@ -204,12 +204,12 @@ def dev_emacs():
         no_recommends=True,
         _sudo=True,
     )
-    src = "/tmp/emacs-31-src"
+    src = f"/tmp/emacs-{EMACS_VERSION}-src"
     server.shell(
-        name=f"clone {EMACS_BRANCH} branch",
+        name=f"clone emacs-{EMACS_VERSION} tag",
         commands=[
             f"rm -rf {src}",
-            f"git clone --depth 1 --branch {EMACS_BRANCH} https://git.savannah.gnu.org/git/emacs.git {src}",
+            f"git clone --depth 1 --branch emacs-{EMACS_VERSION} https://git.savannah.gnu.org/git/emacs.git {src}",
         ],
     )
     server.shell(
@@ -224,10 +224,10 @@ def dev_emacs():
         ],
     )
     server.shell(name="install emacs", commands=[f"cd {src} && make install"], _sudo=True)
-    _emacs_daemon()
+    _emacs_daemon(restart=True)
 
 
-def _emacs_daemon():
+def _emacs_daemon(restart: bool = False):
     # make install ships a user unit at /usr/local/lib/systemd/user/emacs.service;
     # clients open frames on it via emacsclient (EDITOR/mod+e are wired to it)
     # the drop-in (dotfiles, graphical layer) starts it via a bash login shell so
@@ -236,3 +236,6 @@ def _emacs_daemon():
         name="enable emacs daemon (systemd user unit)",
         commands=["systemctl --user daemon-reload", "systemctl --user enable --now emacs.service"],
     )
+    if restart:
+        # enable --now leaves a running daemon alone; swap it onto the new binary
+        server.shell(name="restart emacs daemon", commands=["systemctl --user restart emacs.service"])
